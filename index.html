@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Диджей Алексей — услуги за 3–4 тыс ₽/ч</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#home">Домой</a>
+      <a href="#services">Услуги</a>
+      <a href="#equipment">Оборудование</a>
+      <a href="#gallery">Фото</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Диджей Алексей</h1>
+      <p>Профессиональное музыкальное оформление вечеринок, свадеб и корпоративов. Подбор треков, плавные переходы, живой контроль темпа.</p>
+      <p>Стоимость: 3 000–4 000 ₽/ч. Собственное оборудование.</p>
+      <a class="btn" href="#contact">Заказать выступление</a>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Услуги и цены</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Стандартный DJ-сет</h3>
+        <p>Продолжительность: по запросу. Цена: 3 000 ₽/ч. Подбор треков под стиль мероприятия, плавные переходы, качественный звук.</p>
+        <ul>
+          <li>Собственное оборудование</li>
+          <li>Световая поддержка</li>
+        </ul>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Заказать</button>
+      </div>
+      <div class="card">
+        <h3>Премиум-сет для вечеринок</h3>
+        <p>Цена: 4 000 ₽/ч. Расширенная световая программа, графические эффекты, гибкая музыка под зал.</p>
+        <ul><li>Собственное оборудование</li><li>Послеигровая подборка музыки</li></ul>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Заказать</button>
+      </div>
+      <div class="card">
+        <h3>Свадьба / банкеты</h3>
+        <p>Индивидуальный сценарий, миксы под ceremonial моменты. Цена обсуждаема. 3 000–4 000 ₽/ч.</p>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Запросить цену</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipment" class="section">
+    <h2>Собственное оборудование</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Звуковая система</h3>
+        <p>2x активные мониторы 12" и сабвуфер. Чистый стереоканал, мощность под зал.</p>
+      </div>
+      <div class="card">
+        <h3>Световое оформление</h3>
+        <p>Построение для танцевальной зоны: световые головы и лазерные эффекты.</p>
+      </div>
+      <div class="card">
+        <h3>Контроль и микширование</h3>
+        <p>Пульт DJ, микшер, наушники, кабели и прочее — всё необходимое в наличии.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <h2>Фото сеты</h2>
+    <div class="gallery">
+      <img src="images/photo1.jpg" alt="Сет Диджея Алексей - зал 1" />
+      <img src="images/photo2.jpg" alt="Сет Диджея Алексей - зал 2" />
+      <img src="images/photo3.jpg" alt="Сет Диджея Алексей - зал 3" />
+      <img src="images/photo4.jpg" alt="Сет Диджея Алексей - зал 4" />
+      <img src="images/photo5.jpg" alt="Сет Диджея Алексей - зал 5" />
+      <img src="images/photo6.jpg" alt="Сет Диджея Алексей - зал 6" />
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Заявка на выступление</h2>
+    <form id="bookingForm" class="form" onsubmit="return handleSubmit(event);">
+      <div class="grid" style="grid-template-columns:1fr 1fr;">
+        <input class="input" name="name" placeholder="Ваше имя" required />
+        <input class="input" name="email" type="email" placeholder="Email" required />
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;">
+        <input class="input" name="phone" placeholder="Телефон" required />
+        <input class="input" name="date" type="date" required />
+      </div>
+      <input class="input" name="location" placeholder="Где будет мероприятие (город, площадка)" required />
+      <div class="grid" style="grid-template-columns:1fr 1fr;">
+        <select class="select" name="duration" required>
+          <option value="" disabled selected>Длительность сетa</option>
+          <option>1–2 часа</option>
+          <option>2–4 часа</option>
+          <option>4+ часов</option>
+        </select>
+        <select class="select" name="budget" required>
+          <option value="" disabled selected>Бюджет на вечер</option>
+          <option>3000 ₽– 4000 ₽/ч</option>
+          <option>4000 ₽– 6000 ₽/ч</option>
+        </select>
+      </div>
+      <textarea class="textarea" name="notes" placeholder="Дополнительные пожелания (жанры, треки, оформление)" rows="4"></textarea>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p id="formStatus" style="display:none; color:#9f9;">Ваш запрос принят. Мы свяжемся в ближайшее время.</p>
+    </form>
+  </section>
+
+  <section id="footer" class="section" style="padding-bottom:40px;">
+    <h2>Контакты</h2>
+    <p>Email: <a href="mailto:alexey.dj@example">alexey.dj@example</a></p>
+    <p>Телефон: +7 900 000-0000</p>
+    <p>Соцсети: Instagram, VK, YouTube</p>
+  </section>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const status = document.getElementById('formStatus');
+      status.style.display = 'block';
+      status.textContent = 'Спасибо! Ваш запрос принят. Мы свяжемся в ближайшее время.';
+      form.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
